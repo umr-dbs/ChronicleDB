@@ -1,0 +1,6 @@
+ChronicleDB
+Copyright 2012 - 2026 Database Research Group, University of Marburg
+
+This product includes code derived from the Caffeine project (https://github.com/ben-manes/caffeine):
+UnsafeAccess.java
+Copyright 2014 Ben Manes, licensed under the Apache License 2.0.

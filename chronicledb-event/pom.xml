@@ -1,0 +1,63 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>de.umr.chronicledb</groupId>
+		<artifactId>chronicledb-parent</artifactId>
+		<version>${revision}</version>
+	</parent>
+
+	<artifactId>chronicledb-event</artifactId>
+	<name>ChronicleDB - Event Store</name>
+
+	<properties>
+
+	</properties>
+
+	<dependencies>
+		<dependency>
+			<groupId>de.umr.chronicledb</groupId>
+			<artifactId>chronicledb-index</artifactId>
+		</dependency>
+
+		<!-- EP Common -->
+		<dependency>
+			<groupId>de.umr.event</groupId>
+			<artifactId>event-data-model</artifactId>
+		</dependency>
+
+		<!-- JEPC -->
+		<dependency>
+			<groupId>de.umr.jepc.v2</groupId>
+			<artifactId>jepc-api</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>de.umr.jepc.v2.provider</groupId>
+			<artifactId>jepc-default-provider</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>de.umr.jepc.v2.bridges</groupId>
+			<artifactId>jepc-native-bridge</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>de.umr.jepc.v2</groupId>
+			<artifactId>jepc-addons</artifactId>
+		</dependency>
+
+		<!-- ByteCode generation -->
+		<dependency>
+			<groupId>net.bytebuddy</groupId>
+			<artifactId>byte-buddy</artifactId>
+		</dependency>
+
+		<!-- JSON stuff -->
+		<dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-databind</artifactId>
+		</dependency>
+	</dependencies>
+</project>

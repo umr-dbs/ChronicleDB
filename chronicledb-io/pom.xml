@@ -1,0 +1,33 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>de.umr.chronicledb</groupId>
+		<artifactId>chronicledb-parent</artifactId>
+		<version>${revision}</version>
+	</parent>
+
+	<artifactId>chronicledb-io</artifactId>
+
+	<name>ChronicleDB - I/O Layer</name>
+
+	<dependencies>
+		<dependency>
+			<groupId>de.umr.chronicledb</groupId>
+			<artifactId>chronicledb-common</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.apache.logging.log4j</groupId>
+			<artifactId>log4j-core</artifactId>
+		</dependency>
+
+		<!-- LZ4 compression -->
+		<dependency>
+			<groupId>org.lz4</groupId>
+			<artifactId>lz4-java</artifactId>
+		</dependency>
+	</dependencies>
+</project>

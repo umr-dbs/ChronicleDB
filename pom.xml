@@ -1,0 +1,244 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>de.umr.chronicledb</groupId>
+	<artifactId>chronicledb-parent</artifactId>
+	<version>${revision}</version>
+	<packaging>pom</packaging>
+
+	<name>ChronicleDB</name>
+	<description>ChronicleDB is a high performance event store for archiving and querying high volumen event streams.</description>
+
+	<modules>
+		<module>chronicledb-common</module>
+		<module>chronicledb-io</module>
+		<module>chronicledb-index</module>
+		<module>chronicledb-event</module>
+	</modules>
+
+	<properties>
+		<revision>0.3.3</revision>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<jdk.version>10</jdk.version>
+
+		<maven.compiler.version>3.8.1</maven.compiler.version>
+		<maven.flatten.version>1.1.0</maven.flatten.version>
+
+		<log4j.version>2.17.2</log4j.version>
+		<junit.version>4.13.2</junit.version>
+
+		<eventmodel.version>0.2.0</eventmodel.version>
+		<jepc.version>2.5.1</jepc.version>
+		<bytebuddy.version>1.12.18</bytebuddy.version>
+		<metainf-services.version>1.8</metainf-services.version>
+		<jackson.version>2.12.2</jackson.version>
+		<lombok.version>1.18.20</lombok.version>
+		<jts.version>1.18.1</jts.version>
+		<lz4.version>1.7.1</lz4.version>
+	</properties>
+
+	<repositories>
+		<repository>
+			<id>umr-gitlab-cep-artifacts</id>
+			<url>https://gitlab.uni-marburg.de/api/v4/projects/1399/packages/maven</url>
+		</repository>
+	</repositories>
+
+	<distributionManagement>
+		<repository>
+			<id>umr-gitlab-cep-artifacts</id>
+			<url>https://gitlab.uni-marburg.de/api/v4/projects/1399/packages/maven</url>
+		</repository>
+		<snapshotRepository>
+			<id>umr-gitlab-cep-artifacts</id>
+			<url>https://gitlab.uni-marburg.de/api/v4/projects/1399/packages/maven</url>
+		</snapshotRepository>
+	</distributionManagement>
+
+	<dependencyManagement>
+		<dependencies>
+			<!-- INTERNAL -->
+			<dependency>
+				<groupId>de.umr.chronicledb</groupId>
+				<artifactId>chronicledb-common</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>de.umr.chronicledb</groupId>
+				<artifactId>chronicledb-io</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>de.umr.chronicledb</groupId>
+				<artifactId>chronicledb-index</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>de.umr.chronicledb</groupId>
+				<artifactId>chronicledb-event</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+			<!-- Event Model -->
+			<dependency>
+				<groupId>de.umr.event</groupId>
+				<artifactId>event-data-model</artifactId>
+				<version>${eventmodel.version}</version>
+			</dependency>
+			<!-- JEPC -->
+			<dependency>
+				<groupId>de.umr.jepc.v2</groupId>
+				<artifactId>jepc-api</artifactId>
+				<version>${jepc.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>de.umr.jepc.v2.provider</groupId>
+				<artifactId>jepc-default-provider</artifactId>
+				<version>${jepc.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>de.umr.jepc.v2.bridges</groupId>
+				<artifactId>jepc-native-bridge</artifactId>
+				<version>${jepc.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>de.umr.jepc.v2</groupId>
+				<artifactId>jepc-addons</artifactId>
+				<version>${jepc.version}</version>
+			</dependency>
+			<!-- External -->
+			<dependency>
+				<groupId>net.bytebuddy</groupId>
+				<artifactId>byte-buddy</artifactId>
+				<version>${bytebuddy.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>com.fasterxml.jackson.core</groupId>
+				<artifactId>jackson-databind</artifactId>
+				<version>${jackson.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.locationtech.jts</groupId>
+				<artifactId>jts-core</artifactId>
+				<version>${jts.version}</version>
+			</dependency>
+			<!-- Logging -->
+			<dependency>
+				<groupId>org.apache.logging.log4j</groupId>
+				<artifactId>log4j-core</artifactId>
+				<version>${log4j.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.lz4</groupId>
+				<artifactId>lz4-java</artifactId>
+				<version>${lz4.version}</version>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+
+	<dependencies>
+		<!-- Lombok -->
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<version>${lombok.version}</version>
+			<scope>provided</scope>
+		</dependency>
+
+		<!-- Automatic service discovery -->
+		<dependency>
+			<groupId>org.kohsuke.metainf-services</groupId>
+			<artifactId>metainf-services</artifactId>
+			<version>${metainf-services.version}</version>
+			<scope>provided</scope>
+		</dependency>
+
+		<!-- JUnit -->
+		<dependency>
+			<groupId>junit</groupId>
+			<artifactId>junit</artifactId>
+			<version>${junit.version}</version>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<pluginManagement>
+			<plugins>
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-compiler-plugin</artifactId>
+					<version>${maven.compiler.version}</version>
+					<configuration>
+						<source>${jdk.version}</source>
+						<target>${jdk.version}</target>
+						<encoding>${project.build.sourceEncoding}</encoding>
+					</configuration>
+				</plugin>
+				<plugin>
+					<groupId>org.codehaus.mojo</groupId>
+					<artifactId>flatten-maven-plugin</artifactId>
+					<version>${maven.flatten.version}</version>
+					<configuration>
+						<updatePomFile>true</updatePomFile>
+						<flattenMode>resolveCiFriendliesOnly</flattenMode>
+					</configuration>
+					<executions>
+						<execution>
+							<id>flatten</id>
+							<phase>process-resources</phase>
+							<goals>
+								<goal>flatten</goal>
+							</goals>
+						</execution>
+						<execution>
+							<id>flatten.clean</id>
+							<phase>clean</phase>
+							<goals>
+								<goal>clean</goal>
+							</goals>
+						</execution>
+					</executions>
+				</plugin>
+				<!--This plugin's configuration is used to store Eclipse m2e settings 
+					only. It has no influence on the Maven build itself. -->
+				<plugin>
+					<groupId>org.eclipse.m2e</groupId>
+					<artifactId>lifecycle-mapping</artifactId>
+					<version>1.0.0</version>
+					<configuration>
+						<lifecycleMappingMetadata>
+							<pluginExecutions>
+								<pluginExecution>
+									<pluginExecutionFilter>
+										<groupId>
+											org.codehaus.mojo
+										</groupId>
+										<artifactId>
+											flatten-maven-plugin
+										</artifactId>
+										<versionRange>
+											[1.1.0,)
+										</versionRange>
+										<goals>
+											<goal>flatten</goal>
+										</goals>
+									</pluginExecutionFilter>
+									<action>
+										<ignore/>
+									</action>
+								</pluginExecution>
+							</pluginExecutions>
+						</lifecycleMappingMetadata>
+					</configuration>
+				</plugin>
+			</plugins>
+		</pluginManagement>
+		<plugins>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>flatten-maven-plugin</artifactId>
+			</plugin>
+		</plugins>
+	</build>
+</project>
